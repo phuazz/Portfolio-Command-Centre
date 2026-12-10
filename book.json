@@ -11,6 +11,14 @@
       "AUD": 91.62
     }
   },
+  "cdpCashAnchor": {
+    "date": "2026-11-05",
+    "account": "CDP",
+    "balances": {
+      "SGD": 0
+    },
+    "_comment": "Owner decision 2026-12-11: track SGD sale proceeds from CDP holdings not yet redeployed, starting from zero after 2026-11-05, so the 2026-11-06 sales onward are counted. Unlike cashAnchor this is not a reconciled balance: the proceeds settle to the bank account linked to the CDP trading account, and no statement re-anchors this bucket. Trades are gross of fees, since CDP fees are not entered in the ledger, so the balance overstates cash by the commissions on those contract notes."
+  },
   "epochCloses": {
     "1615.JP": 528.2,
     "3010.HK": 71.0,
@@ -1015,6 +1023,18 @@
       "theme": "Cash & Money Market",
       "type": "Cash",
       "account": "Brokerage",
+      "mktPriceSnap": 1
+    },
+    "SGD.CASH": {
+      "yf": null,
+      "name": "SGD Cash (CDP sale proceeds, ledger-derived)",
+      "exchange": "SGX",
+      "ccy": "SGD",
+      "fee": 0,
+      "availLTV": 0,
+      "theme": "Cash & Money Market",
+      "type": "Cash",
+      "account": "CDP",
       "mktPriceSnap": 1
     },
     "9660.HK": {

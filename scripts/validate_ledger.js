@@ -172,15 +172,31 @@ try {
   }
 } catch (e) { /* fx.json unavailable — print native amounts only */ }
 
+// Each anchor covers one account, mirroring replayLedger in template.html:
+// cashAnchor takes brokerage rows only, cdpCashAnchor CDP rows only, and SRS
+// rows feed neither. buckets holds the brokerage balances alone, because the
+// --expect tie-out below compares them with the brokerage statement.
+const rowAccount = t => ((book.meta || {})[t.t] || {}).account || 'Brokerage';
+const deriveBucket = (anchor, account, ccy) => {
+  let cash = anchor.balances[ccy];
+  for (const t of sortedT) if (t.ccy === ccy && t.d > anchor.date && rowAccount(t) === account) cash -= rowFlowLoc(t);
+  if (cash < 0) { console.log(`note  ${account} ${ccy} floored at zero (externally funded buy since anchor)`); cash = 0; }
+  return cash;
+};
 const buckets = {};
-console.log(`\nDerived cash buckets (anchor ${book.cashAnchor.date} + later trades):`);
+console.log(`\nDerived cash buckets (anchor ${book.cashAnchor.date} + later brokerage trades):`);
 for (const ccy of Object.keys(book.cashAnchor.balances)) {
-  let cash = book.cashAnchor.balances[ccy];
-  for (const t of sortedT) if (t.ccy === ccy && t.d > book.cashAnchor.date) cash -= rowFlowLoc(t);
-  if (cash < 0) { console.log(`note  ${ccy} floored at zero (externally funded buy since anchor)`); cash = 0; }
+  const cash = deriveBucket(book.cashAnchor, 'Brokerage', ccy);
   buckets[ccy] = cash;
   const sgd = fxRates[ccy] != null ? `  (~S$${(cash * fxRates[ccy]).toFixed(0)})` : '';
   console.log(`  ${ccy}: ${cash.toFixed(2)}${sgd}`);
+}
+if (book.cdpCashAnchor) {
+  const acct = book.cdpCashAnchor.account || 'CDP';
+  console.log(`\n${acct} sale-proceeds buckets (anchor ${book.cdpCashAnchor.date} + later ${acct} trades, gross of fees, not statement-reconciled):`);
+  for (const ccy of Object.keys(book.cdpCashAnchor.balances)) {
+    console.log(`  ${ccy}: ${deriveBucket(book.cdpCashAnchor, acct, ccy).toFixed(2)}`);
+  }
 }
 console.log('');
 
