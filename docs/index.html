@@ -8047,14 +8047,29 @@ function replayLedger(book, trades) {
       out.push({ ...m, ticker: tk, qty: r.qty, costedQty: r.costedQty, avgPrice: inv / r.qty, invested: inv });
     }
   }
-  // Cash buckets: anchor balance plus net of post-anchor trades per currency
-  for (const ccy of Object.keys(book.cashAnchor.balances)) {
-    let cash = book.cashAnchor.balances[ccy];
-    for (const t of sorted) if (t.ccy === ccy && t.d > book.cashAnchor.date) cash -= rowFlowLoc(t);
-    if (cash < 0) { console.warn('[replay] ' + ccy + ' cash went negative — floored at zero (externally funded buy, or a deposit row is missing)'); cash = 0; }
-    const tk = ccy + '.CASH';
-    const m = book.meta[tk] || { yf: null, name: ccy + ' Cash', exchange: '', ccy, fee: 0, availLTV: 0, theme: 'Cash & Money Market', type: 'Cash', account: 'Brokerage', mktPriceSnap: 1.00 };
-    out.push({ ...m, ticker: tk, qty: cash, costedQty: cash, avgPrice: 1.00, invested: cash });
+  // Cash buckets: anchor balance plus net of post-anchor trades per currency.
+  // Each anchor covers one account. cashAnchor holds the brokerage sleeve's
+  // statement balances, so it takes only brokerage rows; before 2026-12-11 it
+  // took every row in its currency, which would have charged a CDP fill in
+  // USD (ICU, D07, S27) to the brokerage USD balance. None had occurred since
+  // the anchor, so no figure changed. cdpCashAnchor tracks SGD proceeds from
+  // CDP sales not yet redeployed; it is not statement-reconciled (see the
+  // note in book.json). SRS rows feed neither bucket: their cash settles to
+  // the SRS account, which the book does not track.
+  const rowAccount = t => ((book.meta[t.t] || {}).account) || 'Brokerage';
+  const cashAnchors = [
+    { anchor: book.cashAnchor, account: 'Brokerage' },
+    ...(book.cdpCashAnchor ? [{ anchor: book.cdpCashAnchor, account: book.cdpCashAnchor.account || 'CDP' }] : []),
+  ];
+  for (const { anchor, account } of cashAnchors) {
+    for (const ccy of Object.keys(anchor.balances)) {
+      let cash = anchor.balances[ccy];
+      for (const t of sorted) if (t.ccy === ccy && t.d > anchor.date && rowAccount(t) === account) cash -= rowFlowLoc(t);
+      if (cash < 0) { console.warn('[replay] ' + account + ' ' + ccy + ' cash went negative — floored at zero (externally funded buy, or a deposit row is missing)'); cash = 0; }
+      const tk = ccy + '.CASH';
+      const m = book.meta[tk] || { yf: null, name: ccy + ' Cash', exchange: '', ccy, fee: 0, availLTV: 0, theme: 'Cash & Money Market', type: 'Cash', account, mktPriceSnap: 1.00 };
+      out.push({ ...m, ticker: tk, qty: cash, costedQty: cash, avgPrice: 1.00, invested: cash });
+    }
   }
   return out;
 }
