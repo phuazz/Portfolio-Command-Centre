@@ -17,7 +17,7 @@
 
 There is no second step at a deeper fall. The sentiment source is the public page only. NDR readings do not count, because the two can differ widely.
 
-The owner confirmed index re-entry, no net buying and the ENR.DE end point on 2026-12-26. Two working definitions were added in this file and are not separately confirmed: the use of actual cash balances, and the reset of the book's peak at re-entry.
+The owner confirmed index re-entry, no net buying, the ENR.DE end point and the reset of the book's peak at re-entry on 2026-12-26. The use of actual cash balances is a working definition added in this file.
 
 ## 2. This application
 
