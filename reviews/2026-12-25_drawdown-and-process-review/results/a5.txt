@@ -1,0 +1,84 @@
+YTD to peak      book   22.15 equity   22.56 | STI   28.65 SPX   11.11 BLEND   19.69
+Peak to trough   book  -17.11 equity  -18.25 | STI  -17.46 SPX   -6.04 BLEND  -11.88
+Trough to now    book    2.98 equity    3.39 | STI    1.34 SPX    5.16 BLEND    3.25
+3M               book  -13.67 equity  -14.49 | STI  -14.82 SPX   -1.82 BLEND   -8.48
+Peak to now      book  -14.65 equity  -15.48 | STI  -16.35 SPX   -1.19 BLEND   -9.02
+YTD              book    4.26 equity    3.59 | STI    7.61 SPX    9.78 BLEND    8.90
+monthly
+8 book   4.19 eq   4.30 STI   2.66 SPX   2.49 BL   2.60 navEq 1177469
+9 book  -0.74 eq  -0.75 STI  -0.71 SPX   0.24 BL  -0.23 navEq 1185982
+10 book  -6.94 eq  -7.09 STI  -5.53 SPX  -0.50 BL  -3.02 navEq 1078702
+11 book  -5.81 eq  -6.44 STI  -6.94 SPX  -2.99 BL  -4.96 navEq 1029279
+12 book  -0.79 eq  -0.91 STI  -3.10 SPX   1.65 BL  -0.73 navEq 912810
+STI maxDD -18.91 2026-12-17 from 2026-09-04
+SPX maxDD -9.89 2026-12-16 from 2026-10-12
+BLEND maxDD -13.11 2026-12-16 from 2026-08-17
+beta pre (np.float64(1.191943588407477), np.float64(0.11548992440160967), np.float64(0.07809674171035101), np.float64(0.8060175901878954)) post (np.float64(0.8213377722439332), np.float64(0.13749745257929233), np.float64(0.13269714116269418), np.float64(0.7926632258357943))
+dd threshold dates {3: '2026-09-15', 5: '2026-10-14', 8: '2026-10-22', 10: '2026-11-05', 12: '2026-11-06', 15: '2026-11-20'} last dd -14.647191813239635
+entries 86 usable 81
+                                 n  med  mean  beat  tick
+state                                                    
+below 200d                       7  0.8  -0.3  57.1     7
+uptrend, dip 5-15%              13 -3.2  -9.5  30.8    12
+uptrend, dip >15%               25 -5.4   0.5  40.0    17
+uptrend, within 5% of 60d high  36 -4.7   3.4  41.7    30
+            n  med  mean  beat  tick
+ob                                  
+(-99, 0]   21 -2.9   0.2  38.1    18
+(0, 5]     13 -3.2   2.1  46.2    12
+(5, 15]    28 -4.4  -1.8  42.9    26
+(15, 999]  19 -5.1   1.6  36.8    16
+           n  med  mean  beat  tick
+q3                                 
+(-99, 0]  25 -0.7   1.5  48.0    25
+(0, 3]    18 -5.0  -6.1  33.3    16
+(3, 999]  38 -6.2   2.2  39.5    32
+r3    -0.02
+r20    0.02
+r60   -0.04
+hi     0.10
+ext   -0.00
+x      1.00
+Name: x, dtype: float64
+r3      2.6
+r20     5.8
+r60    25.3
+hi     -7.6
+ext     6.5
+dtype: float64
+2026-09-07 lines 40 vol by n (ex MRNA) {5: np.float64(26.3), 10: np.float64(23.8), 15: np.float64(22.8), 20: np.float64(22.2), 25: np.float64(22.0), 39: np.float64(21.6)}
+corr SG-overseas 0.24 SG-SPX 0.48 vols [np.float64(14.9), np.float64(22.8), np.float64(15.5)]
+2026-12-25 lines 34 vol by n (ex MRNA) {5: np.float64(24.3), 10: np.float64(20.9), 15: np.float64(20.1), 20: np.float64(19.5), 25: np.float64(19.0), 33: np.float64(18.7)}
+corr SG-overseas 0.24 SG-SPX 0.48 vols [np.float64(14.9), np.float64(22.8), np.float64(15.5)]
+total 1328148 SG equity% 32.47365246152461 ES3% 13.692371968563648 STI ETFs% 15.64881017581638 banks direct% 6.8391461075720255 bonds% 19.60172730084881 cash% 11.676853344203751 SGD all% 60.85115830641193 SG eq / eq 47.2540479610841
+at peak SG eq 608790 of eq 0.5111423070282597
+hist 2016-12-28 2026-12-24 2508 big jumps {'e': 0, 's': 2} fx first 2025-12-26
+ES3 CAGR 9.2 maxDD -33.8 2020-03-23
+SPX SGD CAGR 14.5 maxDD -34.3 2020-03-23
+5050 CAGR 12.3 maxDD -32.3 2020-03-23
+hold [np.float64(13.46), np.float64(-34.95), np.float64(100.0), 0]
+-6:75         bounce5  CAGR 12.81 DD  -28.7 avgexp   96 trades  39 | same avg exposure static: CAGR 13.07 DD  -33.9 | 2020   7.0 2022  -7.8
+-6:75         ma200    CAGR 12.19 DD  -28.6 avgexp   97 trades  43 | same avg exposure static: CAGR 13.11 DD  -34.0 | 2020   2.3 2022  -9.4
+-6:75         newhigh  CAGR 11.93 DD  -28.6 avgexp   90 trades  21 | same avg exposure static: CAGR 12.32 DD  -31.9 | 2020   3.4 2022  -6.7
+-8:75         bounce5  CAGR 13.14 DD  -29.5 avgexp   98 trades  25 | same avg exposure static: CAGR 13.24 DD  -34.4 | 2020  10.8 2022 -10.0
+-8:75         ma200    CAGR 12.32 DD  -29.5 avgexp   97 trades  25 | same avg exposure static: CAGR 13.17 DD  -34.2 | 2020   3.9 2022  -9.3
+-8:75         newhigh  CAGR 11.54 DD  -29.5 avgexp   90 trades  19 | same avg exposure static: CAGR 12.41 DD  -32.1 | 2020   2.2 2022  -7.6
+-10:75        bounce5  CAGR 13.50 DD  -29.5 avgexp   99 trades  13 | same avg exposure static: CAGR 13.34 DD  -34.6 | 2020  10.8 2022  -8.7
+-10:75        ma200    CAGR 12.56 DD  -29.5 avgexp   98 trades  13 | same avg exposure static: CAGR 13.21 DD  -34.3 | 2020   3.9 2022  -9.8
+-10:75        newhigh  CAGR 11.85 DD  -29.5 avgexp   92 trades  11 | same avg exposure static: CAGR 12.63 DD  -32.7 | 2020   2.2 2022  -6.6
+-6:75,-10:50  bounce5  CAGR 12.95 DD  -23.7 avgexp   95 trades  44 | same avg exposure static: CAGR 12.96 DD  -33.6 | 2020  14.0 2022 -10.0
+-6:75,-10:50  ma200    CAGR 11.33 DD  -22.8 avgexp   95 trades  46 | same avg exposure static: CAGR 12.95 DD  -33.6 | 2020   2.0 2022 -13.4
+-6:75,-10:50  newhigh  CAGR 10.25 DD  -25.7 avgexp   82 trades  26 | same avg exposure static: CAGR 11.48 DD  -29.6 | 2020   1.3 2022  -6.9
+-8:75,-12:50  bounce5  CAGR 13.26 DD  -24.9 avgexp   98 trades  29 | same avg exposure static: CAGR 13.21 DD  -34.3 | 2020  16.2 2022 -11.3
+-8:75,-12:50  ma200    CAGR 11.30 DD  -24.9 avgexp   96 trades  29 | same avg exposure static: CAGR 13.02 DD  -33.8 | 2020   2.1 2022 -13.3
+-8:75,-12:50  newhigh  CAGR  9.70 DD  -26.4 avgexp   85 trades  24 | same avg exposure static: CAGR 11.85 DD  -30.6 | 2020  -1.4 2022  -8.2
+-10:75,-15:50 bounce5  CAGR 13.89 DD  -24.9 avgexp   99 trades  14 | same avg exposure static: CAGR 13.32 DD  -34.6 | 2020  16.2 2022  -8.7
+-10:75,-15:50 ma200    CAGR 11.74 DD  -24.9 avgexp   97 trades  15 | same avg exposure static: CAGR 13.09 DD  -34.0 | 2020   2.1 2022 -12.2
+-10:75,-15:50 newhigh  CAGR 10.63 DD  -24.9 avgexp   88 trades  13 | same avg exposure static: CAGR 12.14 DD  -31.4 | 2020  -1.4 2022  -7.8
+hold 2020/2022 3.819816310242885 -6.57319911806209
+200d 0.75 CAGR 12.05 DD -29.5 avgexp 0.94 flips 69
+200d 0.5 CAGR 10.58 DD -23.8 avgexp 0.88 flips 69
+episodes past 0.05 9 reached -10% 6 -15% 3 median trough -0.137
+episodes past 0.06 9 reached -10% 6 -15% 3 median trough -0.137
+episodes past 0.08 9 reached -10% 6 -15% 3 median trough -0.137
+episodes past 0.1 6 reached -10% 6 -15% 3 median trough -0.156

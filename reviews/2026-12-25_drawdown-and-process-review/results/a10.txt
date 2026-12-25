@@ -1,0 +1,113 @@
+pnl SG -109653 foreign -97916
+Brinson: alloc -0.13 sel SG -0.37 sel F -6.05
+fx {'USD': 2.53, 'HKD': 2.6, 'JPY': -0.97, 'EUR': -5.17, 'AUD': -8.18}
+pnl SG -93617 foreign -70421
+Brinson: alloc -0.09 sel SG -0.47 sel F -5.78
+fx {'USD': 1.47, 'HKD': 1.53, 'JPY': -0.77, 'EUR': -4.63, 'AUD': -6.22}
+bonds 260340 DD incl bonds approx -14.07
+=====
+              n  win       pl  notional   med  a20med  a20mean  na
+per  bucket                                                       
+post <=30     5    0  -7429.4   52526.0 -10.7    -1.1     -2.3   3
+     >30     19    2 -34304.9  203102.2 -16.6    -3.6     -0.7  18
+pre  <=30    35    6 -23604.4  336494.5  -5.7     0.1      1.4  35
+     >30     21   14  72520.0  178766.9  37.8    -0.1      2.3  21
+             r                 b                 x            
+         count median mean count median mean count median mean
+h                                                             
+after       15   -6.9 -6.5    15   -0.2 -2.5    15   -5.5 -4.0
+to 24Jul    71    0.3  3.1    71    3.8  3.5    71   -3.2 -0.4
+all           r    b    x
+median -0.0  3.3 -4.7
+mean    1.5  2.5 -1.0 share beat 0.3953488372093023
+2026-01-02 2026-05-31 43 fixed 46990 volscaled 34146 vol med 0.5144444545029064 corr(v,r) 0.033977650256720025
+2026-06-01 2026-12-25 44 fixed -29239 volscaled -24246 vol med 0.5745475586348745 corr(v,r) -0.059760394644115575
+                            th        t       pl        w       ex
+16                  China Tech   992.HK -19782.0  31228.0 -17896.0
+0           Copper/Commodities  COPX.US -11191.0  37906.0  -8902.0
+39                Europe Semis   SOI.FR  -6034.0  15819.0  -5078.0
+41             Japan Chemicals  4004.JP  -5493.0  13450.0  -4680.0
+50               US Financials  HOOD.US  -4244.0      0.0  -4244.0
+49               Cybersecurity   NET.US  -3412.0      0.0  -3412.0
+15             Precious Metals   SIL.US  -3654.0  12580.0  -2894.0
+14  Australia Metals Recycling   SGM.AU  -3712.0  13636.0  -2888.0 -62748.642948619774 (43, 5) 52
+ex 992 share 0.2851983593372298
+2026-09-07 invested % 98.7 dd 0.0
+2026-10-14 invested % 98.1 dd -5.8
+2026-10-30 invested % 97.3 dd -8.7
+2026-11-05 invested % 93.4 dd -10.9
+2026-11-06 invested % 90.1 dd -12.4
+2026-11-11 invested % 88.8 dd -10.5
+2026-11-20 invested % 97.4 dd -17.0
+2026-11-25 invested % 98.5 dd -16.6
+2026-12-09 invested % 88.2 dd -14.3
+2026-12-15 invested % 87.8 dd -17.1
+2026-10-14 to trough -12.0 to now -9.4
+2026-11-05 to trough -7.0 to now -4.2
+          t        a20
+19  COPX.US  -3.338787
+35    MU.US  21.215731
+39   SOI.FR  22.088895
+46  4004.JP  33.437430
+58   992.HK   3.662672
+74   NET.US  58.514476
+75  HOOD.US  -1.623981
+77      S63  -1.059493
+47 42 39
+book check: rebuilt vs engine daily corr 0.9916 invested {'2026-06-15': np.float64(0.946), '2026-07-31': np.float64(0.965), '2026-09-07': np.float64(0.987), '2026-10-26': np.float64(0.973), '2026-12-24': np.float64(0.881)}
+2026-09-07 beta [np.float64(1.0429), np.float64(0.7132), np.float64(0.0082), np.float64(0.012)] window from 2026-06-16
+2026-10-26 beta [np.float64(1.3966), np.float64(0.8726), np.float64(0.0089), np.float64(0.0143)] window from 2026-08-04
+2026-12-24 beta [np.float64(0.921), np.float64(0.8221), np.float64(0.0154), np.float64(0.0172)] window from 2026-10-02
+sum 1.043 1.397
+by sleeve {'ES3': (np.float64(0.21), np.float64(0.25)), 'Singapore ex ES3': (np.float64(0.27), np.float64(0.28)), 'Overseas': (np.float64(0.56), np.float64(0.88))}
+                        sep    oct      d
+China Heavy Industry  0.038  0.017 -0.021
+Nuclear Power         0.012  0.000 -0.012
+US Energy            -0.012 -0.024 -0.012
+Japan Financials      0.033  0.025 -0.008
+US Broad Market       0.028  0.021 -0.007
+Clean Energy          0.020  0.027  0.007
+Rare Earth Minerals   0.020  0.028  0.008
+US EV/Tech           -0.001  0.007  0.008
+US Entertainment      0.004  0.014  0.011
+Precious Metals       0.039  0.052  0.013
+Japan Chemicals       0.029  0.043  0.013
+US Pharma            -0.020 -0.004  0.016
+Copper/Commodities    0.041  0.057  0.016
+Biotech              -0.003  0.027  0.030
+Singapore: ES3        0.213  0.245  0.032
+US Tech               0.014  0.047  0.033
+Europe Semis          0.019  0.072  0.054
+China Tech            0.114  0.182  0.068
+US Semis              0.025  0.100  0.076
+names up {'SPHR.US': 0.011, 'INTC.US': 0.013, '4004.JP': 0.013, 'NBIS.US': 0.014, 'O39': 0.014, 'SIL.US': 0.015, 'LLY.US': 0.016, 'COPX.US': 0.016, 'MSFT.US': 0.018, 'NVDA.US': 0.019, 'ES3': 0.032, 'MRVL.US': 0.037, 'SOI.FR': 0.054, '992.HK': 0.068}
+names down {'2338.HK': -0.021, 'S58': -0.02, 'BN4': -0.015, 'TLN.US': -0.012, 'OXY.US': -0.01, '1615.JP': -0.008, 'FLNC.US': -0.007, 'U11': -0.006}
+frozen 7 Sep holdings: beta in window to 7 Sep 1.01 to 26 Oct 1.32
+26 Oct holdings: window to 7 Sep 0.99 to 26 Oct 1.26
+24 Dec holdings: to 26 Oct 1.01 to 24 Dec 0.86
+STI vol of 3-session move {'2026-09-07': np.float64(1.09), '2026-10-26': np.float64(1.28), '2026-12-24': np.float64(1.56)} beta {'2026-09-07': np.float64(0.44), '2026-10-26': np.float64(0.75), '2026-12-24': np.float64(0.82)} corr {'2026-09-07': np.float64(0.4), '2026-10-26': np.float64(0.67), '2026-12-24': np.float64(0.74)}
+SPX vol of 3-session move {'2026-09-07': np.float64(1.11), '2026-10-26': np.float64(1.13), '2026-12-24': np.float64(1.85)} beta {'2026-09-07': np.float64(0.71), '2026-10-26': np.float64(0.78), '2026-12-24': np.float64(0.69)} corr {'2026-09-07': np.float64(0.66), '2026-10-26': np.float64(0.62), '2026-12-24': np.float64(0.74)}
+joint betas STI,SPX {'2026-09-07': array([0.37, 0.67]), '2026-10-26': array([0.69, 0.71]), '2026-12-24': array([0.5 , 0.43])} STI-SPX corr {'2026-09-07': np.float64(0.11), '2026-10-26': np.float64(0.09), '2026-12-24': np.float64(0.63)}
+fills 8 Sep-26 Oct
+2026-09-17 B NET.US 11525
+2026-09-18 B MRVI.US 10841
+2026-09-23 B HOOD.US 11244
+2026-09-23 S TAN.US 11668
+2026-09-23 S SPHR.US 10607
+2026-09-23 S LIT.US 10670
+2026-09-25 B 992.HK 12077
+2026-09-25 S 3750.HK 7967
+2026-09-25 S 2338.HK 9126
+2026-09-25 B META.US 10797
+2026-09-25 B NBIS.US 10861
+2026-10-02 S 981.HK 9794
+2026-10-12 B IGV.US 10775
+2026-10-12 S REMX.US 11228
+2026-10-14 S T6I 6549
+2026-10-16 B G3B 6720
+2026-10-16 S NBIS.US 8118
+2026-10-16 S KOID.US 9270
+2026-10-16 S MRVL.US 14866
+2026-10-23 B S63 9180
+2026-10-23 B OV8 8520
+26 Oct beta 90% block-bootstrap range [1.16 1.45]

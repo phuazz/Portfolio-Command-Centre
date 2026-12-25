@@ -1,0 +1,6 @@
+cut-late test: first day <= -14.6% in each episode since 2010, plus 2008 separately
+2008-03-06 12m hold -37.7 cut -29.4 | further low hold -38.7 cut -30.3 | re-entry none in 12m sessions 252
+2016-01-20 12m hold 23.3 cut 19.6 | further low hold -2.5 cut -1.8 | re-entry 2016-09-06 sessions 252
+2020-03-09 12m hold 25.2 cut 22.2 | further low hold -16.2 cut -11.4 | re-entry 2020-11-16 sessions 252
+own-value peak from 2010 (np.float64(8.44), np.float64(-24.7), 21) two years-ish; -8:75
+nav 912810 pos by type {'Bond': 260340.0, 'Cash': 155086.0, 'ETF': 496591.0, 'REIT': 23086.0, 'Stock': 393045.0}

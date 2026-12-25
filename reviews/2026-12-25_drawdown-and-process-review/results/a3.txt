@@ -1,0 +1,75 @@
+YTD to peak SG 26.7 vs STI 28.65 | foreign 17.28 vs SPX 11.11 | SG share start 54.9
+Peak to trough SG -18.19 vs STI -17.46 | foreign -18.42 vs SPX -6.04 | SG share start 51.1
+Trough to now SG 1.02 vs STI 1.34 | foreign 5.61 vs SPX 5.16 | SG share start 48.4
+3M SG -15.74 vs STI -14.82 | foreign -13.54 vs SPX -1.82 | SG share start 50.7
+Peak to now SG -17.35 vs STI -16.35 | foreign -13.85 vs SPX -1.19 | SG share start 51.1
+YTD SG 4.72 vs STI 7.61 | foreign 1.04 vs SPX 9.78 | SG share start 54.9
+pnl SG -109653 foreign -97916
+Brinson: alloc -0.13 sel SG -0.37 sel F -6.05
+fx {'USD': 2.53, 'HKD': 2.6, 'JPY': -0.97, 'EUR': -5.17, 'AUD': -8.18}
+pnl SG -93617 foreign -70421
+Brinson: alloc -0.09 sel SG -0.47 sel F -5.78
+fx {'USD': 1.47, 'HKD': 1.53, 'JPY': -0.77, 'EUR': -4.63, 'AUD': -6.22}
+bonds 260340 DD incl bonds approx -14.07
+beta off 0 1.19 beta off 1 1.01 beta off 2 1.04 beta off 3 0.98 beta off 4 1.08 
+       n  win            pl        med  days       notional        bl
+per                                                                  
+post  24    2 -41734.330399 -16.573232  75.5  255628.281749  0.119793
+pre   56   20  48915.539696  -2.716818  21.5  515261.403016  2.877463
+          t           o           c  days      pl   pct        n    bl   per
+14   OXY.US  2026-06-01  2026-11-03   111   174.2   1.5  10681.3   3.1  post
+19  COPX.US  2026-05-07  2026-11-05   130 -1887.1 -16.6  11887.9   7.5  post
+25  MRVL.US  2026-06-11  2026-10-16    91 -2804.2 -15.4  17670.3   7.7  post
+35    MU.US  2026-11-03  2026-11-05     2 -2535.3 -22.8  11102.6   1.4  post
+39   SOI.FR  2026-07-23  2026-11-05    75 -3235.8 -22.9  13021.2  -0.8  post
+42  3750.HK  2026-03-17  2026-09-25   138 -2665.1 -25.1  10632.5  18.2  post
+46  4004.JP  2026-07-23  2026-11-06    76 -4432.8 -37.4  12390.4  -4.0  post
+51  SPHR.US  2026-04-09  2026-09-23   119   741.3   7.5   9866.2  16.8  post
+52  2338.HK  2026-04-10  2026-09-25   120 -1449.4 -14.1  10575.5  15.8  post
+56   981.HK  2026-05-11  2026-10-02   104 -2688.3 -22.1  12482.5  10.8  post
+58   992.HK  2026-06-12  2026-11-06   105 -1647.1 -21.5   7515.1   1.7  post
+59   992.HK  2026-06-12  2026-12-04   125 -1320.1 -18.3   7515.1   0.7  post
+62  NVDA.US  2026-07-23  2026-11-11    79 -1941.5 -17.4  10792.8  -1.5  post
+68      S58  2026-05-28  2026-11-03   113  -380.0  -5.1   7500.0   3.6  post
+69   LIT.US  2026-07-23  2026-09-23    44   -88.9   0.4  10759.2   3.3  post
+70  EXV3.DE  2026-08-05  2026-11-09    68  -577.6  -3.4   8778.1  -5.5  post
+71      T6I  2026-08-05  2026-10-14    50  -623.8  -8.7   7172.8  -0.4  post
+73  KOID.US  2026-08-12  2026-10-16    47 -1822.6 -16.5  11092.4  -1.9  post
+74   NET.US  2026-09-17  2026-11-05    35 -3411.9 -29.7  11525.2  -2.5  post
+75  HOOD.US  2026-09-23  2026-11-05    31 -4244.1 -37.9  11243.7  -3.9  post
+76  NBIS.US  2026-09-25  2026-10-16    15 -2743.2 -25.4  10861.5  -2.3  post
+77      S63  2026-10-23  2026-11-06    10  -981.0 -10.7   9180.0  -4.1  post
+78      ES3  2026-11-03  2026-12-07    24  -578.0  -5.4  10684.0  -3.7  post
+79      ES3  2026-11-03  2026-12-07    24  -592.0  -5.5  10698.0  -3.7  post
+<=30 sessions        n  win            pl             n_
+per                                       
+post   5    0  -7429.449250   52526.041750
+pre   35    6 -23604.437962  336494.457202
+buys 2026-06-01 2026-09-07 n 30 notional 344214 P&L to exit/now -22154 wins 8
+buys 2026-09-08 2026-10-31 n 10 notional 102540 P&L to exit/now -19154 wins 1
+buys 2026-11-01 2026-12-25 n 13 notional 139879 P&L to exit/now 3439 wins 7
+S 2026-09-08 2026-10-31 11 notional 109865 now 88368 chg% -19.6 blend% -8.0
+S 2026-11-05 2026-11-06 10 notional 87420 now 99583 chg% 13.9 blend% -4.1
+S 2026-12-01 2026-12-09 9 notional 108209 now 108608 chg% 0.4 blend% -0.3
+S 2026-09-08 2026-12-25 34 notional 343012 now 331146 chg% -3.5 blend% -4.1
+B 2026-09-08 2026-10-31 10 notional 102539 now 85533 chg% -16.6 blend% -7.9
+B 2026-11-03 2026-11-05 3 notional 32485 now 29535 chg% -9.1 blend% -3.9
+B 2026-11-18 2026-11-25 10 notional 107394 now 115088 chg% 7.2 blend% -0.4
+B 2026-09-08 2026-12-25 23 notional 242417 now 230156 chg% -5.1 blend% -4.1
+ES3.SI last 4.915 200d 5.328 first below ['2026-11-06', '2026-11-13', '2026-11-16'] sessions below since 31 50w 5.25
+ES3 at first below 5.246 sold avg 5.029384615384616 peak 5.886
+S27.SI last 736.57 200d 737.313 first below ['2026-11-20', '2026-11-23', '2026-11-24'] sessions below since 23 50w 727.42
+D05.SI last 61.13 200d 67.612 first below ['2026-11-20', '2026-11-23', '2026-11-24'] sessions below since 25 50w 65.52
+avg pair corr post 0.2210206021050444
+pre 0.1349855402494109
+tickets 23 vol range 9.732308882032177 42.46424863996325 97.92305676559324 CJLU MU.US
+{'CJLU': 10.0, 'D07': 15.0, 'MOO.US': 16.0, 'XCHA.GB': 17.0, 'AAPL.US': 22.0, 'BNY.US': 25.0, 'S58': 27.0, 'IGV.US': 33.0, 'GRID.US': 35.0, 'XBI.US': 37.0, 'GOOG.US': 42.0, 'META.US': 42.0, 'CIBR.US': 43.0, 'SGM.AU': 46.0, 'GDX.US': 51.0, 'SIL.US': 54.0, 'TSLA.US': 56.0, 'ENR.DE': 58.0, 'SPCX.US': 59.0, 'ARKG.US': 63.0, 'MRVI.US': 77.0, '992.HK': 82.0, 'MU.US': 98.0}
+     count     median
+c                    
+AUD      1  21.798999
+EUR      5  21.798448
+HKD     17  33.677033
+JPY      5  21.801541
+SGD      1  41.200000
+USD    126  21.803324 post n 57
+34 risk manag 19
