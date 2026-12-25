@@ -18,7 +18,7 @@ A single-page, client-side portfolio dashboard for multi-asset investors. Live p
 
 **Performance** — daily equity curve with TWRR, drawdown, Sharpe/Sortino/Calmar and an MWRR cross-check; benchmark comparison; a reconciliation strip that ties the equity-sleeve return minus cash drag to the whole-portfolio return; and a tactical cash impact card showing the FX exposure and drag of idle cash.
 
-**Risk Analysis** — concentration analysis, margin facility mapping, geographic and thematic exposure breakdowns.
+**Risk Analysis** — beta to the 50/50 benchmark over time and the return it does not explain, concentration analysis, margin facility mapping, geographic and thematic exposure breakdowns.
 
 **Thesis** — one card per holding, pairing a durable, user-written investment thesis (what it is, why it may do well, what to watch) with the live quantitative read the dashboard computes (YTD return, contribution, trend signal).
 
