@@ -1,0 +1,8 @@
+own re-entry (np.float64(8.66), np.float64(-24.7), 11)
+index re-entry, no reset (np.float64(9.08), np.float64(-24.7), 10)
+index re-entry, reset (np.float64(9.04), np.float64(-24.7), 10)
+   [('cut', '2010-05-24'), ('back', '2010-09-16', np.float64(-4.4)), ('cut', '2011-08-05'), ('back', '2012-02-08', np.float64(-5.4)), ('cut', '2012-06-04'), ('back', '2012-06-29', np.float64(-3.7)), ('cut', '2015-08-24'), ('back', '2016-09-06', np.float64(-4.6)), ('cut', '2018-10-26'), ('back', '2019-02-18', np.float64(-4.1)), ('cut', '2020-02-28'), ('back', '2020-11-16', np.float64(-2.9)), ('cut', '2022-05-11'), ('back', '2023-06-12', np.float64(-3.7)), ('cut', '2024-08-05'), ('back', '2024-08-16', np.float64(-4.1)), ('cut', '2025-04-04'), ('back', '2025-05-12', np.float64(-5.5)), ('cut', '2026-11-18')]
+index re-entry, reset, delay<30 (np.float64(9.32), np.float64(-24.7), 8)
+   [('cut', '2010-05-24'), ('back', '2010-09-16', np.float64(-4.4)), ('cut', '2011-08-05'), ('back', '2012-02-08', np.float64(-5.4)), ('cut', '2015-08-24'), ('back', '2016-09-06', np.float64(-4.6)), ('cut', '2018-10-26'), ('back', '2019-02-18', np.float64(-4.1)), ('cut', '2020-02-28'), ('back', '2020-11-16', np.float64(-2.9)), ('cut', '2022-05-11'), ('back', '2023-06-12', np.float64(-3.7)), ('cut', '2024-08-05'), ('back', '2024-08-16', np.float64(-4.1)), ('cut', '2026-11-18')]
+to yesterday: long-series index dd -9.11 peak 2026-10-06
+dashboard index dd -9.53 peak 2026-08-17 2026-12-24 rise to within 3% 7.22
