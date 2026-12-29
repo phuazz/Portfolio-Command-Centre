@@ -28,7 +28,7 @@
 const fs = require('fs');
 const path = require('path');
 const { isFillRow, rowQtyDelta, checkActions } = require('./scripts/ledger_actions');
-const { CALENDAR_REFS, closedSessions, stripClosed } = require('./scripts/closed_sessions');
+const { CALENDAR_REFS, closedSessions, stripClosed, quietSessions } = require('./scripts/closed_sessions');
 
 const TEMPLATE_FILE = path.join(__dirname, 'template.html');
 // Phase 4: single-write into docs/. GitHub Pages serves from docs/ on main,
@@ -338,6 +338,9 @@ function auditSessions(stockData, heldSymbols, closedByTz = {}) {
     for (const sym of members) {
       for (const b of stockData[sym].history) if (b.v > 0) sessions.add(barDateISO(b));
     }
+    // So is a date on which most members moved without any volume. Yahoo reports
+    // Hong Kong's half-days that way (see quietSessions).
+    for (const d of quietSessions(members.map(sym => stockData[sym].history), barDateISO, MIN_CALENDAR_GROUP)) sessions.add(d);
 
     // Rule 1 — remove fabricated holiday bars. All three conditions must hold:
     // the exchange was shut, nothing traded, and the bar is a flat repeat.

@@ -6,7 +6,7 @@
 // Weekdays below were checked with Python datetime.
 import { createRequire } from 'node:module';
 import { loadTemplate, fn, region, harness } from './template_extract.mjs';
-const { closedSessions, stripClosed } = createRequire(import.meta.url)('./closed_sessions.js');
+const { closedSessions, stripClosed, quietSessions } = createRequire(import.meta.url)('./closed_sessions.js');
 const { check, done } = harness();
 const TZ = 'Europe/London';
 const at = iso => Date.parse(iso) / 1000;
@@ -51,4 +51,25 @@ check(nb.price === 88 && nb.prevClose === 89.31 && nb.history.length === 3, 'bak
 check(drop(gdx(), 'USDSGD=X').history.length === 3, 'page: FX crosses are left alone');
 check(drop({ ...gdx(), tz: 'America/New_York' }, 'GDX').history.length === 3, 'page: other exchanges are left alone');
 check(drop(null, 'GDX.L') === null, 'page: a failed fetch stays null');
+
+// Hong Kong half-days. Closes are Yahoo's for 0700.HK, 0992.HK, 3010.HK and
+// 2338.HK; rows are [date, close, volume].
+const iso = b => new Date(b.d * 1000).toISOString().slice(0, 10);
+const hk = rows => rows.map(([d, c, v]) => ({ d: at(`${d}T09:30:00+08:00`), c, v }));
+const half = [
+  hk([['2026-12-23', 360.6, 39753549], ['2026-12-24', 358.8, 0], ['2026-12-28', 351.8, 15691431]]),
+  hk([['2026-12-23', 18.12, 65359182], ['2026-12-24', 18.92, 0], ['2026-12-28', 18.35, 38180110]]),
+  hk([['2026-12-23', 74.4, 134664], ['2026-12-24', 75.14, 0]]),
+];
+eq(quietSessions(half, iso, 3), ['2026-12-24'], 'half-day kept: every name moved without volume');
+const holiday = half.map(h => h.map(b => ({ ...b })));
+holiday.forEach(h => { h[1].c = h[0].c; });
+eq(quietSessions(holiday, iso, 3), [], 'filled holiday: every name repeats its last close');
+eq(quietSessions([half[0], half[1], holiday[2]], iso, 3), [], 'two movers are not enough');
+eq(quietSessions([...half, ...holiday], iso, 3), [], 'half the names moving is not enough');
+eq(quietSessions([half[0].map(b => ({ ...b, p: true })), half[1], half[2]], iso, 3), [], 'a provisional bar does not count');
+const eve = [100, 50, 10].map(p => hk([['2026-12-30', p, 9], ['2026-12-31', p * 1.01, 0], ['2027-01-04', p, 9]]));
+eq(quietSessions(eve, iso, 3), ['2026-12-31'], 'year boundary: 31 December half-day kept');
+const lunar = [100, 50, 10].map(p => hk([['2022-01-28', p, 9], ['2022-01-31', p * 0.99, 0], ['2022-02-04', p, 9]]));
+eq(quietSessions(lunar, iso, 3), ['2022-01-31'], 'month boundary: Lunar New Year eve kept');
 done();

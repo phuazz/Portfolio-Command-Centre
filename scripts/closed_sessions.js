@@ -80,4 +80,31 @@ function stripClosed(entry, tz, closed) {
   return [];
 }
 
-module.exports = { CALENDAR_REFS, closedSessions, stripClosed, localParts };
+// Sessions that Yahoo reports with no volume.
+//
+// Yahoo gives Hong Kong's half-days (24 and 31 December, and the eve of Lunar
+// New Year) one price, no volume and open = high = low = close. That is also
+// how it fills a holiday, so the audit deleted both. The price separates them:
+// a holiday bar repeats the last close, and a half-day bar does not. Checked on
+// 2026-12-29 over ten years: on 11 half-days nearly every Hong Kong name moved,
+// and on every filled holiday in Hong Kong and Singapore no name did.
+//
+// A date counts when at least minMoved names, and more than half of those with
+// a no-volume bar that day, closed away from their previous bar.
+function quietSessions(histories, dateOf, minMoved) {
+  const tally = new Map();
+  for (const h of histories) {
+    for (let i = 1; i < h.length; i++) {
+      const b = h[i];
+      if (b.p || b.v > 0) continue;
+      const d = dateOf(b);
+      const t = tally.get(d) || { bars: 0, moved: 0 };
+      t.bars++;
+      if (Math.abs(b.c - h[i - 1].c) > 1e-6) t.moved++;
+      tally.set(d, t);
+    }
+  }
+  return [...tally].filter(([, t]) => t.moved >= minMoved && t.moved * 2 > t.bars).map(([d]) => d).sort();
+}
+
+module.exports = { CALENDAR_REFS, closedSessions, stripClosed, quietSessions, localParts };
