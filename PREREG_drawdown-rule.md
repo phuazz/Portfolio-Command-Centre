@@ -90,3 +90,5 @@ ENR.DE has the highest beta in the book (1.85) and is 8% below its 200-day avera
 - **Cost:** the total raised does not change. The 60-session beta of D05 (1.09) is lower than that of O39 (1.32), so slightly less beta is removed. D05 and O39 are both below their 200-day averages.
 - **Departure from section 2:** most of 3010.HK is kept although the selection named it. It is a change of names for a stated reason, made before the trade, and the cash raised is the same. The review reports 3010.HK separately, as it does ENR.DE.
 - **Timing already changed:** 2,000 of the 4,000 992.HK were sold on Monday 28 December instead of Wednesday.
+
+**(b) Tuesday 2026-12-29, before the trades: the D05 and O39 sales move from Thursday 31 December to today.** Requested by the owner for convenience, not because of a market move. Quantities are unchanged at 200 D05 and 500 O39. 3010.HK stays on Thursday as the balancing trade. The sentiment average was 48.4 on 28 December, so the delay does not apply.
