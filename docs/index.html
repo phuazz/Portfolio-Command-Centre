@@ -553,6 +553,10 @@ let DATA_GAPS = [];
 // error 0.000%, p90 0.333%, max 1.235% against known sessions), so anything
 // resting on one says so rather than passing it off as an official close.
 let RECOVERED_BARS = [];
+// Recent exchange holidays by timezone, { tz: ['YYYY-MM-DD'] }, found by the
+// bake from reference shares (scripts/closed_sessions.js). Yahoo can publish a
+// price on such a day; _dropClosedSessions removes it from a live refresh.
+let CLOSED_SESSIONS = {};
 
 // ═══════════════════════════════════════════════════════════════
 //  LIVE DATA FETCHER — Cached + Incremental Updates
@@ -874,6 +878,28 @@ function detectSplit(cached, fresh) {
   return false;
 }
 
+// Drop bars dated on an exchange holiday from a live payload, and return the
+// quote to the last real close when it was struck on one. Mirrors stripClosed
+// in scripts/closed_sessions.js. FX crosses carry a London timezone but trade
+// through London holidays, so they are left alone.
+function _dropClosedSessions(data, sym) {
+  if (!data || !data.history || !sym || sym.includes('=')) return data;
+  const tz = data.tz || _inferExchangeTz(sym);
+  const closed = CLOSED_SESSIONS[tz];
+  if (!closed || !closed.length) return data;
+  const dater = _sessionDater(tz);
+  const isShut = sec => sec != null && closed.includes(dater(sec));
+  const quoteShut = isShut(data.quoteTime);
+  const kept = data.history.filter(h => !isShut(h.d));
+  if ((kept.length === data.history.length && !quoteShut) || kept.length < 2) return data;
+  const out = { ...data, history: kept, prevClose: kept[kept.length - 2].c };   // prevClose may have been the holiday print
+  if (quoteShut) {
+    const last = kept[kept.length - 1];
+    out.price = last.c; out.quoteTime = last.d;
+  }
+  return out;
+}
+
 async function fetchLivePrice(yfSymbol, range='10y') {
   try {
     // Cache-buster: corsproxy.io caches each upstream response for ~8 minutes,
@@ -883,7 +909,7 @@ async function fetchLivePrice(yfSymbol, range='10y') {
     const url = `https://query1.finance.yahoo.com/v8/finance/chart/${yfSymbol}?range=${range}&interval=1d&_cb=${Date.now()}`;
     const json = await fetchWithRetry(url);
     if (!json) return null;
-    return parseYahooResponse(json);
+    return _dropClosedSessions(parseYahooResponse(json), yfSymbol);
   } catch(e) { return null; }
 }
 
@@ -8212,6 +8238,7 @@ async function bootstrap() {
     PRELOADED_DATE = (meta && meta.date) ? meta.date : '';
     DATA_GAPS = (meta && Array.isArray(meta.dataGaps)) ? meta.dataGaps : [];
     RECOVERED_BARS = (meta && Array.isArray(meta.recoveredBars)) ? meta.recoveredBars : [];
+    CLOSED_SESSIONS = (meta && meta.closedSessions) || {};
     // Ledger-first derivation: the engines consume only buy/sell rows, so
     // future explicit cash-event rows (deposits/withdrawals) stay inert here.
     // The bake refuses an unknown action code, so a row reaching this point
