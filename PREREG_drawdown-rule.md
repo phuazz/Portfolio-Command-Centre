@@ -77,4 +77,16 @@ ENR.DE has the highest beta in the book (1.85) and is 8% below its 200-day avera
 
 ## Amendments
 
-None.
+**(a) Tuesday 2026-12-29, before Thursday's trades: banks replace most of 3010.HK.** Agreed by the owner. No level, sentiment line or source changes, so this is an amendment and not a new version.
+
+| Thursday 31 December | Before | After |
+|---|---|---|
+| D05 | none | 200 of 800 |
+| O39 | about 300 of 1,000 | 500 of 1,000 |
+| 3010.HK | all 1,600 | about 200; now the balancing trade, sized after Wednesday's fills |
+
+- **Reason:** the owner wants less in banks. Banks were about S$220,300, or 16.6% of the portfolio including bonds, counting the 57% bank weight inside the STI funds (FTSE Russell factsheet, November 2026). The change takes them to about 14.7%, against 16.0% under the first plan. DBS is included because it is the largest single bank, at 8.6% of the portfolio.
+- **Context:** the Monetary Authority of Singapore placed the financial sector on heightened cyber alert in December 2026. No theft at the three banks was found in a news search on 29 December.
+- **Cost:** the total raised does not change. The 60-session beta of D05 (1.09) is lower than that of O39 (1.32), so slightly less beta is removed. D05 and O39 are both below their 200-day averages.
+- **Departure from section 2:** most of 3010.HK is kept although the selection named it. It is a change of names for a stated reason, made before the trade, and the cash raised is the same. The review reports 3010.HK separately, as it does ENR.DE.
+- **Timing already changed:** 2,000 of the 4,000 992.HK were sold on Monday 28 December instead of Wednesday.
