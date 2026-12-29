@@ -205,5 +205,6 @@
   {"d": "2026-12-09", "t": "ES3", "a": "S", "q": 5000, "p": 4.982, "ccy": "SGD", "yf": "ES3.SI", "th": "SG Broad Market", "ref": "owner 2026-12-09: similar risk management as 2026-12-07 ES3 sales", "dec": "2026-12-09-ES3-S"},
   {"d": "2026-12-28", "t": "992.HK", "a": "S", "q": 2000, "p": 18.69, "ccy": "HKD", "yf": "0992.HK", "th": "China Tech", "ref": "PREREG_drawdown-rule.md 2026-12-26: risk manage, half of Lenovo", "dec": "2026-12-28-992.HK-S"},
   {"d": "2026-12-28", "t": "1615.JP", "a": "S", "q": 3000, "p": 649, "ccy": "JPY", "yf": "1615.T", "th": "Japan Financials", "ref": "PREREG_drawdown-rule.md 2026-12-26: risk manage", "dec": "2026-12-28-1615.JP-S"},
-  {"d": "2026-12-28", "t": "MU.US", "a": "S", "q": 14, "p": 730.31, "ccy": "USD", "yf": "MU", "th": "US Semis", "ref": "PREREG_drawdown-rule.md 2026-12-26: risk manage", "dec": "2026-12-28-MU.US-S"}
+  {"d": "2026-12-28", "t": "MU.US", "a": "S", "q": 14, "p": 730.31, "ccy": "USD", "yf": "MU", "th": "US Semis", "ref": "PREREG_drawdown-rule.md 2026-12-26: risk manage", "dec": "2026-12-28-MU.US-S"},
+  {"d": "2026-12-29", "t": "BN4", "a": "S", "q": 3000, "p": 8.77, "ccy": "SGD", "yf": "BN4.SI", "th": "SG Industrials", "ref": "PREREG_drawdown-rule.md 2026-12-26: risk manage", "dec": "2026-12-29-BN4-S"}
 ]
