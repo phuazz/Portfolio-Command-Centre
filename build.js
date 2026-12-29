@@ -28,6 +28,7 @@
 const fs = require('fs');
 const path = require('path');
 const { isFillRow, rowQtyDelta, checkActions } = require('./scripts/ledger_actions');
+const { CALENDAR_REFS, closedSessions, stripClosed } = require('./scripts/closed_sessions');
 
 const TEMPLATE_FILE = path.join(__dirname, 'template.html');
 // Phase 4: single-write into docs/. GitHub Pages serves from docs/ on main,
@@ -282,7 +283,33 @@ const GAPS_FILE = path.join(__dirname, 'data_gaps.json');
 
 const barDateISO = b => new Date(b.d * 1000).toISOString().slice(0, 10);
 
-function auditSessions(stockData, heldSymbols) {
+// Raw daily timestamps of one reference share, direct from Yahoo. A null bar
+// keeps its timestamp, which is what tells a dropped session from a holiday.
+async function fetchStamps(symbol) {
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=3mo&interval=1d`;
+  try {
+    const resp = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(15000) });
+    if (!resp.ok) return null;
+    const result = (await resp.json())?.chart?.result?.[0];
+    return result && Array.isArray(result.timestamp) ? result.timestamp : null;
+  } catch (e) { return null; }
+}
+
+// Recent exchange holidays per timezone, { tz: ['YYYY-MM-DD'] }, for the
+// calendars that have reference shares (see scripts/closed_sessions.js).
+async function findClosedSessions(nowSec) {
+  const out = {};
+  for (const [tz, refs] of Object.entries(CALENDAR_REFS)) {
+    const stamps = await Promise.all(refs.map(fetchStamps));
+    const got = stamps.filter(Boolean).length;
+    if (got < refs.length) console.log(`  ⚠️  ${tz}: ${got} of ${refs.length} reference shares fetched for the holiday check`);
+    const closed = closedSessions(stamps, tz, nowSec);
+    if (closed.length) out[tz] = closed;
+  }
+  return out;
+}
+
+function auditSessions(stockData, heldSymbols, closedByTz = {}) {
   // Group by trading calendar. Symbols whose exchange never reported a
   // timezone fall into their own bucket and simply go unguarded.
   const groups = {};
@@ -294,6 +321,14 @@ function auditSessions(stockData, heldSymbols) {
   const dropped = [];      // fabricated bars removed
   const gaps = [];         // real sessions missing from a held ticker
   const unguarded = [];
+
+  // Rule 0 — remove any bar dated on a known holiday, volume or not, before
+  // the vote below, so an off-exchange print cannot make a holiday a session.
+  for (const [tz, closed] of Object.entries(closedByTz)) {
+    for (const sym of groups[tz] || []) {
+      for (const b of stripClosed(stockData[sym], tz, closed)) dropped.push({ sym, date: barDateISO(b), close: b.c, holiday: true });
+    }
+  }
 
   for (const [tz, members] of Object.entries(groups)) {
     if (members.length < MIN_CALENDAR_GROUP) { unguarded.push(`${tz} (${members.join(', ')})`); continue; }
@@ -681,8 +716,10 @@ async function main() {
   // session, shows the counter did not trade, or cannot say. Pass 3 is the
   // final word, so only a gap that survives all three can stop the bake.
   console.log('🔍 Auditing exchange sessions...');
+  const closedByTz = await findClosedSessions(Math.floor(Date.now() / 1000));
+  Object.entries(closedByTz).forEach(([tz, days]) => console.log(`  📅 ${tz} closed on ${days.join(', ')} (no reference share traded)`));
   const passes = [];
-  const pass1 = auditSessions(stockData, held);
+  const pass1 = auditSessions(stockData, held, closedByTz);
   passes.push(pass1);
   if (pass1.gaps.length) {
     console.log(`  🔁 verifying ${new Set(pass1.gaps.map(g => g.sym)).size} suspect ticker(s) with a direct re-fetch...`);
@@ -691,7 +728,7 @@ async function main() {
     if (failedRefetch.length) console.log(`       re-fetch failed for ${failedRefetch.join(', ')} — their gaps stand on the original payload`);
     if (!repaired.length) console.log('       nothing recovered on re-fetch — every suspect gap is real');
   }
-  const pass2 = auditSessions(stockData, held);
+  const pass2 = auditSessions(stockData, held, closedByTz);
   passes.push(pass2);
 
   let recoveredBars = [], untradedSessions = [];
@@ -703,7 +740,7 @@ async function main() {
     out.untraded.forEach(u => console.log(`       ${u.sym.padEnd(10)} ${u.date}  no prints while the exchange was open — the counter did not trade, carried-forward close is correct`));
     out.unavailable.forEach(u => console.log(`       ${u.sym.padEnd(10)} ${u.date}  intraday series could not settle it — gap stands`));
   }
-  const pass3 = auditSessions(stockData, held);
+  const pass3 = auditSessions(stockData, held, closedByTz);
   passes.push(pass3);
 
   // auditSessions strips bars as it goes, so each pass only sees what the last
@@ -862,6 +899,9 @@ async function main() {
     // boundary is sound, but the close is a reconstruction that stops short of
     // the closing auction — so the client marks anything resting on it rather
     // than passing it off as an official close.
+    // Recent exchange holidays by timezone. The page refetches quotes itself, so
+    // it needs the dates to refuse the same prints (see _dropClosedSessions).
+    closedSessions: closedByTz,
     recoveredBars: recoveredBars.map(r => ({ yf: r.sym, date: r.date, close: r.close, prints: r.prints })),
   };
   fs.writeFileSync(META_FILE, JSON.stringify(meta, null, 2), 'utf-8');
