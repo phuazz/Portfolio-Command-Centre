@@ -92,3 +92,11 @@ ENR.DE has the highest beta in the book (1.85) and is 8% below its 200-day avera
 - **Timing already changed:** 2,000 of the 4,000 992.HK were sold on Monday 28 December instead of Wednesday.
 
 **(b) Tuesday 2026-12-29, before the trades: the D05 and O39 sales move from Thursday 31 December to today.** Requested by the owner for convenience, not because of a market move. Quantities are unchanged at 200 D05 and 500 O39. 3010.HK stays on Thursday as the balancing trade. The sentiment average was 48.4 on 28 December, so the delay does not apply.
+
+**(c) Wednesday 2026-12-30, after the COPX.US sale: the last 3010.HK sale is dropped and the cut is complete.** Decided by the owner, who judged the remaining adjustment minor.
+
+- **Position at the stop:** equities S$805,900 and cash S$265,000 at about 22:35 Singapore time on 30 December, or 75.25% in equities. This uses live prices with the US market open; Asian names are at their 30 December close and the cash includes CDP sale proceeds before fees.
+- **Departure from section 1:** the action was to sell until equities are 75%. The cut stops about S$2,700 of sales short, equal to about 200 shares of 3010.HK. The 75% level itself does not change.
+- **3010.HK:** all 1,600 are kept. The review still reports it separately.
+- **Sold in all:** 1615.JP 3,000; MU.US 14; 992.HK 4,000; BN4 3,000; D05 200; O39 500; COPX.US 220. About S$110,000 before fees.
+- **From here:** the no-net-buying condition and the re-entry test in section 1 apply. ENR.DE last closed at €140.34 on 29 December against a 50-day average of about €127, so it is kept.
