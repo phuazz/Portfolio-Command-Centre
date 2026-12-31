@@ -185,6 +185,25 @@ failure than an inflated move. The intraday (ID) path is unchanged.
   (118.6208, unchanged) already includes it, matching the row's 57.81 fee;
   nothing to book. T6I carried at ledger values as in August; `cashAnchor`
   unchanged at 2026-06-30; V7AB out of scope.
+- October and November fills reconciled against the October statement (30
+  September to 31 October) and the November statement (31 October to 30
+  November) on 2026-12-31. October: all six statement fills (981.HK, REMX.US,
+  IGV.US, MRVL.US, NBIS.US, KOID.US) matched the ledger 1:1 on date, quantity
+  and price. November: 20 of 21 matched 1:1; the other is the Crasus sale of
+  6 November (next bullet). No ledger row is missing from the statements.
+  Fees were backfilled on all 26 rows from the statement cash movements;
+  existing `ref` and `dec` values were left untouched. Replayed brokerage
+  holdings tie to both month-ends exactly on quantity and within broker
+  rounding on average (31 open lines in October, 29 in November), on
+  point-in-time cuts of the ledger and of the decisions that link to it. The
+  only visible residue, 0.0048 on 992.HK in October, is resolved: no late
+  charge appears in either statement, and the broker's November average moved
+  to 26.5440, which the kept fee of HKD 248.84 reproduces. CDP and SRS trades
+  are not on these statements and still carry no fees. `cashAnchor` remains
+  2026-06-30 (the 2026-08-08 decision stands); the V7AB hand-mark was out of
+  scope. Cooling-off report on the day: 53 post-adoption fills, 3 overrides,
+  1 of 16 buys (6 per cent) an override since 2026-10-15, no stale open
+  decision. December is the next statement due.
 - OPEN: Crasus Chemical (646A.JP), the 1:1 in-kind spin-off from Resonac
   (4004.JP) listed on the TSE on 29 September, is owned (100 shares) but NOT
   yet booked. It is absent from the 30 September statement and 4004.JP is
@@ -204,7 +223,11 @@ failure than an inflated move. The intraday (ID) path is unchanged.
   spin-off would be an oversell; the JPY bucket is short by the JPY 18,880
   gross proceeds until the spin-off session books the distribution on
   2026-09-29 and this sale together, with the basis split at the final
-  allocation ratio.
+  allocation ratio. Statement evidence, 2026-12-31: the October statement
+  shows the 100 shares deposited on 1 October at a broker cost of JPY 262.00
+  each, with the 4004.JP average unchanged at 15,684.12 (so the broker did not
+  split the basis); the November statement shows the sale credited at JPY
+  18,839 net, a fee of JPY 41.
 - Engine architecture: the NAV-series engines (equity curve, TWRR, the
   allocation YTD return) run as projections of the memoised `buildDailyBook()`
   core since v2 Phase B; the per-ticker engines (period P&L, attribution,
